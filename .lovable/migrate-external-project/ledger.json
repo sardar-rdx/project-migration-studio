@@ -1,0 +1,104 @@
+{
+  "source": "code-archive",
+  "archive": "project-migration-hub-main_4.zip",
+  "capabilities": [
+    {
+      "capability": "code",
+      "source": "Single-page TanStack Start portfolio for Fiza Khalid in src/routes/index.tsx and src/styles.css, with home/about/motion/skills/projects/services/contact sections and mobile navigation",
+      "outcome": "migrate",
+      "status": "verified",
+      "next_action": "None; the portfolio sections, desktop/mobile navigation, and animation control were checked in preview, and the route test passed."
+    },
+    {
+      "capability": "schema",
+      "source": "No database provider, schema, or migration files detected in the archive",
+      "outcome": "not_applicable",
+      "status": "not_applicable",
+      "next_action": "None; the portfolio is static."
+    },
+    {
+      "capability": "records",
+      "source": "No data store or record export detected; portfolio content is bundled in the page",
+      "outcome": "not_applicable",
+      "status": "not_applicable",
+      "next_action": "None."
+    },
+    {
+      "capability": "auth identities",
+      "source": "No sign-in or user identity flows detected",
+      "outcome": "not_applicable",
+      "status": "not_applicable",
+      "next_action": "None."
+    },
+    {
+      "capability": "authorization",
+      "source": "No roles or access-control rules detected",
+      "outcome": "not_applicable",
+      "status": "not_applicable",
+      "next_action": "None."
+    },
+    {
+      "capability": "uploaded file bytes",
+      "source": "Five asset pointers exist for the original logo, banner video and poster, and motion video and poster; their binary bytes are absent. The archive includes a 64x64 favicon mark used as a fallback.",
+      "outcome": "pending source files",
+      "status": "pending",
+      "next_action": "Request the five original files or a public source URL to restore the full-resolution logo and both videos/posters."
+    },
+    {
+      "capability": "external providers",
+      "source": "No API-backed integrations detected; WhatsApp, Instagram, and Facebook are outbound contact/social links",
+      "outcome": "preserve outbound links",
+      "status": "verified",
+      "next_action": "None; WhatsApp, Instagram, and Facebook destinations were checked against the source in preview."
+    },
+    {
+      "capability": "public endpoints",
+      "source": "No custom API endpoints detected; only the page renderer is present",
+      "outcome": "not_applicable",
+      "status": "not_applicable",
+      "next_action": "None."
+    },
+    {
+      "capability": "callbacks",
+      "source": "None detected",
+      "outcome": "not_applicable",
+      "status": "not_applicable",
+      "next_action": "None."
+    },
+    {
+      "capability": "webhooks",
+      "source": "None detected",
+      "outcome": "not_applicable",
+      "status": "not_applicable",
+      "next_action": "None."
+    },
+    {
+      "capability": "schedules",
+      "source": "None detected",
+      "outcome": "not_applicable",
+      "status": "not_applicable",
+      "next_action": "None."
+    },
+    {
+      "capability": "secrets",
+      "source": "No application environment-variable requirements detected",
+      "outcome": "not_applicable",
+      "status": "not_applicable",
+      "next_action": "None."
+    },
+    {
+      "capability": "cutover",
+      "source": "Standalone static portfolio; no source database or provider cutover detected",
+      "outcome": "not_applicable",
+      "status": "not_applicable",
+      "next_action": "None."
+    },
+    {
+      "capability": "verification",
+      "source": "Desktop and mobile preview, contact destinations, loaded supplied fallback mark, motion control, mobile section navigation, and the home-route test were checked.",
+      "outcome": "verify the complete page with the original media assets restored",
+      "status": "pending",
+      "next_action": "Recheck the original logo, banner video/poster, and motion video/poster after the user supplies them."
+    }
+  ]
+}
