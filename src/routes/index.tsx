@@ -1,7 +1,11 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { useEffect, useState, type CSSProperties } from 'react';
-import { ArrowUpRight, ArrowRight, ArrowDown, Code2, Layers3, Globe2, Braces, MessageCircle, Instagram, Facebook, Menu, X, Pause, Play, Check, Terminal } from 'lucide-react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { ArrowUpRight, ArrowRight, ArrowDown, Code2, Layers3, Globe2, Braces, MessageCircle, Instagram, Facebook, Menu, X, Pause, Play, Check } from 'lucide-react';
 import fizaLogo from '../assets/fiza-logo.png.asset.json';
+import heroMotion from '../assets/hero-motion-loop.mp4.asset.json';
+import heroMotionPoster from '../assets/hero-motion-poster.jpg.asset.json';
+import motionStudy from '../assets/fiza-motion-study.mp4.asset.json';
+import motionStudyPoster from '../assets/fiza-motion-poster.jpg.asset.json';
 
 export const Route = createFileRoute('/')({
   head: () => ({ meta: [
@@ -37,15 +41,37 @@ function Portfolio() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [moving, setMoving] = useState(false);
   const [hydrated, setHydrated] = useState(false);
+  const [motionVideoReady, setMotionVideoReady] = useState(false);
+  const heroVideoRef = useRef<HTMLVideoElement | null>(null);
+  const motionVideoRef = useRef<HTMLVideoElement | null>(null);
   useEffect(() => {
     setHydrated(true);
     setMoving(!window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     const observer = new IntersectionObserver(entries => entries.forEach(entry => {
-      if (entry.isIntersecting) { entry.target.classList.add('revealed'); observer.unobserve(entry.target); }
+      if (entry.isIntersecting) {
+        entry.target.classList.add('revealed');
+        if (entry.target.id === 'motion') setMotionVideoReady(true);
+        observer.unobserve(entry.target);
+      }
     }), { threshold: 0.1 });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
     return () => observer.disconnect();
   }, []);
+  useEffect(() => {
+    if (!hydrated) return;
+
+    const heroVideo = heroVideoRef.current;
+    if (heroVideo) {
+      if (moving) void heroVideo.play().catch(() => undefined);
+      else heroVideo.pause();
+    }
+
+    const studyVideo = motionVideoRef.current;
+    if (studyVideo) {
+      if (moving && motionVideoReady) void studyVideo.play().catch(() => undefined);
+      else studyVideo.pause();
+    }
+  }, [moving, motionVideoReady, hydrated]);
   const navLinks = ['Home', 'About', 'Skills', 'Motion', 'Projects', 'Contact'];
   return (
     <div className={`portfolio ${moving ? 'motion-on' : 'motion-off'}`}>
@@ -57,6 +83,9 @@ function Portfolio() {
       </header>
       <main>
         <section className="hero hero-video section-shell" id="home">
+          <video ref={heroVideoRef} className="hero-video-bg" autoPlay={moving} muted loop playsInline preload="auto" poster={heroMotionPoster.url} aria-hidden="true" tabIndex={-1}>
+            <source src={heroMotion.url} type="video/mp4" />
+          </video>
           <div className="hero-video-overlay" aria-hidden="true" />
           <div className="hero-copy">
             <div className="availability"><span /> Available for freelance projects</div>
@@ -98,14 +127,20 @@ function Portfolio() {
             <span className="motion-caption"><span /> Original motion clip not included</span>
           </div>
           <figure className="motion-video-stage">
-            <div className="motion-video-frame motion-study-art" role="img" aria-label="Pink and plum orbital motion study artwork; the original animation file was not included in the archive">
+            <div className="motion-video-frame motion-study-art">
+              <video ref={motionVideoRef} className="motion-study-video" autoPlay={moving && motionVideoReady} muted loop playsInline preload="none" poster={motionStudyPoster.url} aria-hidden="true" tabIndex={-1}>
+                {motionVideoReady && <source src={motionStudy.url} type="video/mp4" />}
+              </video>
+              <div className="motion-video-shade" aria-hidden="true" />
               <div className="motion-study-grid" aria-hidden="true" />
               <div className="motion-study-orbit motion-study-orbit-one" aria-hidden="true" />
               <div className="motion-study-orbit motion-study-orbit-two" aria-hidden="true" />
-              <div className="motion-study-mark"><img src={fizaLogo.url} alt="" width="64" height="64" /></div>
-              <span className="motion-study-note">FK / 01</span>
+              <div className="motion-study-logo" aria-hidden="true"><img src={fizaLogo.url} alt="" width="64" height="64" /></div>
+              <div className="motion-study-chip" aria-hidden="true"><span /> 3D motion study</div>
+              <span className="motion-study-note">FIZA KHALID / 01</span>
             </div>
-            <figcaption>Motion study <span>FK / 01</span></figcaption>
+            <figcaption>Motion study <span>Muted · 4 sec loop</span></figcaption>
+            {hydrated && <button className="animation-control motion-preview-control" onClick={() => setMoving(!moving)} aria-label={moving ? 'Pause animations' : 'Play animations'}>{moving ? <Pause size={13}/> : <Play size={13}/>} {moving ? 'Pause motion' : 'Play motion'}</button>}
           </figure>
         </section>
         <section className="skills-section" id="skills"><div className="section-shell"><div className="section-heading reveal"><div><p className="eyebrow"><span>02 /</span> MY CREATIVE TOOLKIT</p><h2>The languages behind<br/>the <em>magic.</em></h2></div><p>From beautiful interfaces to powerful applications.<br/>A versatile toolkit for every layer of the web.</p></div><div className="skills-grid">{languages.map(([name, mark, desc, tone], i) => <div className="skill-card reveal" key={name} style={{ '--delay': `${i % 4 * 60}ms` } as CSSProperties}><div className={`skill-icon ${tone}`}><span>{mark}</span></div><div><h3>{name}</h3><p>{desc}</p></div><ArrowUpRight className="skill-arrow" size={16}/></div>)}</div><div className="frameworks reveal"><span>AND THE TOOLS THAT CONNECT IT ALL</span><div><span><TechLogo/> React</span><span><Globe2 size={20}/> Next.js</span><span><Braces size={20}/> Node.js</span><span><Layers3 size={20}/> Git & GitHub</span></div></div></div></section>
